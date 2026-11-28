@@ -1314,5 +1314,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/smallyunet/blog-micro/issues/comments/7238597872",
+    "html_url": "https://github.com/smallyunet/blog-micro/issues/1#issuecomment-7238597872",
+    "issue_url": "https://api.github.com/repos/smallyunet/blog-micro/issues/1",
+    "id": 7238597872,
+    "node_id": "IC_kwDOS0LypM8AAAABr3Q88A",
+    "user": {
+      "login": "smallyunet",
+      "id": 20765689,
+      "node_id": "MDQ6VXNlcjIwNzY1Njg5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/20765689?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/smallyunet",
+      "html_url": "https://github.com/smallyunet",
+      "followers_url": "https://api.github.com/users/smallyunet/followers",
+      "following_url": "https://api.github.com/users/smallyunet/following{/other_user}",
+      "gists_url": "https://api.github.com/users/smallyunet/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/smallyunet/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/smallyunet/subscriptions",
+      "organizations_url": "https://api.github.com/users/smallyunet/orgs",
+      "repos_url": "https://api.github.com/users/smallyunet/repos",
+      "events_url": "https://api.github.com/users/smallyunet/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/smallyunet/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-28T11:30:31Z",
+    "updated_at": "2026-11-28T11:30:31Z",
+    "body": "钱其实不是钱，是一种能量。这种能量意味着某种社会价值，无论是传统的劳动力还是数字经济，都是产生作用、有服务价值的。\n\n空印出来的钱，没有价值，也不能花。所以重点不在于挣多少工资，或者从哪里挣钱，而在于你做的事情、承担的责任，起到了多大的作用、服务了多大体量的人、起到了多大的社会作用。\n\nCZ挣钱，是因为很多人真的需要交易所；郭宏才挣钱，是因为起到了募资的作用；资金费率挣钱，是因为替市场承担了单边敞口的风险；想要挣钱，首先要产生价值，而不是关注到哪里挣工资。应该关注的是，到哪里能产生更大的作用。",
+    "author_association": "OWNER",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/smallyunet/blog-micro/issues/comments/7238597872/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
