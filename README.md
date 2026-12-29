@@ -1,6 +1,6 @@
 # blog-micro
 
-独立的微博静态站。页面保留 `blog-crazy` 里 micro-blog 的时间线风格，数据继续来自 GitHub Issues comments。
+独立的微博静态站。按年份倒序展示 GitHub Issues 同步的微博。点击日期或编号复制单条链接，输入搜索词后会加载所有年份并在本地搜索。
 
 ## 数据来源
 

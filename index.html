@@ -1,58 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="smallyu's microblog, synced from GitHub Issues.">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8fa">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11151c">
-    <title>smallyu's microblog</title>
+    <meta name="description" content="smallyu 的微博，记录日常想法和随笔。">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171819">
+    <title>smallyu 的微博</title>
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
     <link rel="shortcut icon" href="./favicon.ico">
     <link rel="manifest" href="./site.webmanifest">
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles.css?v=2">
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="./">smallyu的微博</a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <nav class="nav-collapse" id="nav-menu">
-        <ul class="nav-list">
-          <li class="active"><a href="./">微博</a></li>
-          <li><a href="https://smallyu.net/about">联系</a></li>
-        </ul>
+  <body id="top">
+    <header>
+      <h1><a href="./">smallyu 的微博</a></h1>
+      <nav aria-label="站点导航">
+        <a href="https://smallyu.net/">博客</a>
+        <a href="https://smallyu.net/about">关于</a>
+        <button id="toggle" aria-label="搜索微博" aria-expanded="false" aria-controls="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+          </svg>
+        </button>
       </nav>
     </header>
-
-    <main class="micro-blog" id="app">
-      <section class="toolbar" aria-label="Filter">
-        <div class="tabs" id="year-tabs" role="tablist" aria-label="Years"></div>
-      </section>
-
-      <section class="status-line" aria-live="polite">
-        <span id="status-text">Loading...</span>
-        <span class="status-actions">
-          <span class="total-meta">All <span id="total-count">-</span> posts</span>
-        </span>
-      </section>
-
-      <ol class="timeline" id="timeline" aria-live="polite"></ol>
+    <main>
+      <nav id="years" aria-label="按年份浏览"></nav>
+      <div id="search" role="search" hidden>
+        <input id="query" type="search" placeholder="搜索所有年份的微博" aria-label="搜索所有年份的微博">
+        <button id="close">取消</button>
+      </div>
+      <p id="status" role="status"></p>
+      <ol id="timeline" role="list"></ol>
     </main>
-
-    <template id="loading-template">
-      <li class="loading">
-        <span></span>
-        <span></span>
-      </li>
-    </template>
-
+    <footer><span id="total"></span><button id="back">回到顶部 ↑</button></footer>
+    <div id="notice" role="status"></div>
     <script src="./assets/vendor/marked.min.js"></script>
-    <script src="./app.js"></script>
+    <script src="./app.js?v=2"></script>
   </body>
 </html>
