@@ -4,6 +4,7 @@
   --ink: #222528;
   --muted: #68717b;
   --line: #e8eaed;
+  --divider: #cfd6dd;
   --wash: #f5f7f9;
   --accent: #286399;
 }
@@ -13,6 +14,7 @@
     --ink: #e6e6e6;
     --muted: #a0a7af;
     --line: #323539;
+    --divider: #444a51;
     --wash: #212427;
     --accent: #96c1eb;
   }
@@ -59,8 +61,17 @@ header nav a, button, #years a { line-height: 44px }
 #status { margin: 20px 0 0 }
 #status:empty, #notice:empty { display: none }
 #timeline { margin: 0; padding: 0; list-style: none }
-.entry { padding: 24px 0 32px; border-bottom: 1px solid var(--line) }
-.permalink { min-height: 36px; margin-bottom: 6px; font-variant-numeric: tabular-nums }
+.entry { padding: 28px 0 40px; border-bottom: 1px solid var(--divider) }
+.entry:first-child { padding-top: 20px }
+.permalink { min-height: 36px; margin-bottom: 4px; font-variant-numeric: tabular-nums }
+.permalink time { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 500 }
+.permalink time::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
 .entry:target .permalink { color: var(--accent) }
 .content { font-size: 17px; line-height: 1.8; overflow-wrap: anywhere }
 .content > * { margin: 0 0 1em }
@@ -93,6 +104,7 @@ footer { padding-top: 24px }
   h1 { font-size: 19px }
   header nav { gap: 16px; font-size: 14px }
   #years { margin-top: 12px; gap: 20px }
-  .entry { padding: 16px 0 24px }
+  .entry { padding: 22px 0 32px }
+  .entry:first-child { padding-top: 14px }
   .content { font-size: 16px }
 }
