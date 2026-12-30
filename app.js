@@ -114,11 +114,11 @@ function entry(item, searching) {
   li.id = item.anchor;
   li.dataset.month = parts.month;
   li.innerHTML = `
+    <div class="content">${renderMarkdown(item.body)}</div>
     <a class="permalink" href="#${item.anchor}" title="复制这条微博的链接">
       <time datetime="${item.created_at}"><span>${yearLabel}${parts.month}月${parts.day}日　${parts.hour}:${parts.minute}</span></time>
-      <span>#${item.anchor.split("-")[1]}</span>
-    </a>
-    <div class="content">${renderMarkdown(item.body)}</div>`;
+      <span>· #${item.anchor.split("-")[1]}</span>
+    </a>`;
   return li;
 }
 

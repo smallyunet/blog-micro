@@ -1,21 +1,23 @@
 :root {
+  --quiet: #70757b;
+  --separator: #e9ebed;
   color-scheme: light dark;
   --paper: #fff;
-  --ink: #222528;
+  --ink: #181818;
   --muted: #68717b;
   --line: #e8eaed;
-  --divider: #cfd6dd;
   --wash: #f5f7f9;
   --accent: #286399;
 }
 @media (prefers-color-scheme: dark) {
   :root {
+    --quiet: #9ba1a9;
+    --separator: #30343a;
     --paper: #171819;
     --ink: #e6e6e6;
     --muted: #a0a7af;
     --line: #323539;
-    --divider: #444a51;
-    --wash: #212427;
+      --wash: #212427;
     --accent: #96c1eb;
   }
 }
@@ -61,16 +63,17 @@ header nav a, button, #years a { line-height: 44px }
 #status { margin: 20px 0 0 }
 #status:empty, #notice:empty { display: none }
 #timeline { margin: 0; padding: 0; list-style: none }
-.entry { padding: 28px 0 40px; border-bottom: 1px solid var(--divider) }
+.entry { padding: 28px 0 40px; border-bottom: 1px solid var(--separator) }
 .entry:first-child { padding-top: 20px }
-.permalink { min-height: 36px; margin-bottom: 4px; font-variant-numeric: tabular-nums }
-.permalink time { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 500 }
-.permalink time::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
+.permalink {
+  justify-content: flex-start;
+  gap: 6px;
+  width: fit-content;
+  min-height: 32px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
 }
 .entry:target .permalink { color: var(--accent) }
 .content { font-size: 17px; line-height: 1.8; overflow-wrap: anywhere }
@@ -114,11 +117,12 @@ footer { padding-top: 24px }
 @media (min-width: 960px) {
   .layout {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    column-gap: 40px;
-    border-top: 1px solid var(--line);
-    margin-top: 20px;
-    padding-top: 24px;
+    /* Keep the feed centered and borrow space from the left margin. */
+    --gutter: clamp(140px, 50vw - 390px, 200px);
+    margin-inline-start: calc(-1 * var(--gutter));
+    grid-template-columns: calc(var(--gutter) - 32px) minmax(0, 1fr);
+    column-gap: 32px;
+    margin-top: 32px;
   }
   .rail {
     position: sticky;
@@ -127,8 +131,7 @@ footer { padding-top: 24px }
     max-height: calc(100dvh - 48px);
     overflow-y: auto;
     scrollbar-width: thin;
-    padding-right: 30px;
-    border-right: 1px solid var(--line);
+    padding-right: 4px;
     font-variant-numeric: tabular-nums;
   }
   .rail #years {
@@ -136,7 +139,7 @@ footer { padding-top: 24px }
     margin: 0;
     border: none;
     overflow: visible;
-    font-size: 15px;
+    font-size: 14px;
   }
   .rail #years > a, .rail .months button {
     display: flex;
@@ -144,40 +147,42 @@ footer { padding-top: 24px }
     justify-content: space-between;
     width: 100%;
     line-height: 38px;
-    padding: 0 10px 0 16px;
-    color: var(--muted);
+    padding: 0 8px;
+    color: var(--quiet);
     text-decoration: none;
     outline-offset: -2px;
   }
   .rail #years small {
     display: inline;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
   }
   .rail #years a[aria-current] {
-    box-shadow: inset 2px 0 var(--accent);
+    box-shadow: none;
     color: var(--accent);
     font-weight: 650;
     text-decoration: none;
   }
   .rail nav a:hover, .rail .months button:hover { color: var(--accent) }
+  .rail small { opacity: 0 }
+  .rail :is(a, button):is(:hover, :focus-visible) small { opacity: 1 }
   .date-year { display: none }
   .feed { min-width: 0 }
   .months { display: block; margin: 3px 0 9px }
   .rail .months button {
     min-height: 0;
-    padding-left: 32px;
+    padding-left: 23px;
     line-height: 30px;
     font-size: 13px;
   }
   .rail .months button:hover { background: var(--wash) }
-  body { max-width: 1040px; padding-top: 36px }
-  .content { font-size: 16px; line-height: 1.75 }
+  body { width: min(740px, 100% - 320px); max-width: none; padding-top: 36px }
+  .content { font-size: 18px; line-height: 1.85 }
   .content > * { margin-bottom: .75em }
-  .entry { padding: 20px 0 28px; scroll-margin-top: 20px }
+  .entry { padding: 30px 0 22px; scroll-margin-top: 20px }
   .entry:first-child { padding-top: 0 }
   #search { margin: 0 0 14px }
   #mobile-total { display: none }
-  #total { display: block; margin: 16px 0 0 16px; font-size: 13px; color: var(--muted) }
+  #total { display: block; margin: 16px 0 0 8px; font-size: 12px; color: var(--quiet) }
   footer { justify-content: flex-end }
 }
