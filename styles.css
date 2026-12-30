@@ -66,7 +66,7 @@ header nav a, button, #years a { line-height: 44px }
 #status:empty, #notice:empty { display: none }
 #timeline { margin: 0; padding: 0; list-style: none }
 .entry {
-  padding: 28px 32px;
+  padding: 24px 28px;
   background: var(--paper);
   box-shadow: var(--shadow);
   border-radius: 10px;
@@ -87,7 +87,7 @@ header nav a, button, #years a { line-height: 44px }
   font-variant-numeric: tabular-nums;
 }
 .entry:target .permalink { color: var(--accent) }
-.content { font-size: 17px; line-height: 1.8; overflow-wrap: anywhere }
+.content { font-size: 16px; line-height: 1.8; overflow-wrap: anywhere }
 .content > * { margin: 0 0 1em }
 .content > :last-child, .content li > p:last-child, blockquote > :last-child { margin-bottom: 0 }
 .content :is(h1,h2,h3,h4,h5,h6) { font-size: 1.12em; font-weight: 600 }
@@ -121,7 +121,6 @@ footer { padding-top: 24px }
   h1 { font-size: 19px }
   header nav { gap: 16px; font-size: 14px }
   #years { margin-top: 12px; gap: 20px }
-  .content { font-size: 16px }
 }
 
 /* Keep the compact horizontal navigation on narrow screens. */
@@ -189,7 +188,6 @@ footer { padding-top: 24px }
   }
   .rail .months button:hover { background: var(--wash) }
   body { width: min(804px, 100% - 320px); max-width: none; padding-top: 36px }
-  .content { font-size: 18px; line-height: 1.85 }
   .content > * { margin-bottom: .75em }
   #search { margin: 0 0 14px }
   #mobile-total { display: none }
