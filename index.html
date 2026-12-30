@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
     <link rel="shortcut icon" href="./favicon.ico">
     <link rel="manifest" href="./site.webmanifest">
-    <link rel="stylesheet" href="./styles.css?v=3">
+    <link rel="stylesheet" href="./styles.css?v=6">
   </head>
   <body id="top">
     <header>
@@ -26,18 +26,23 @@
         </button>
       </nav>
     </header>
-    <main>
-      <nav id="years" aria-label="按年份浏览"></nav>
-      <div id="search" role="search" hidden>
-        <input id="query" type="search" placeholder="搜索所有年份的微博" aria-label="搜索所有年份的微博">
-        <button id="close">取消</button>
+    <main class="layout">
+      <aside class="rail">
+        <nav id="years" aria-label="按年份浏览"></nav>
+        <span id="total"></span>
+      </aside>
+      <div class="feed">
+        <div id="search" role="search" hidden>
+          <input id="query" type="search" placeholder="搜索所有年份的微博" aria-label="搜索所有年份的微博">
+          <button id="close">取消</button>
+        </div>
+        <p id="status" role="status"></p>
+        <ol id="timeline" role="list"></ol>
       </div>
-      <p id="status" role="status"></p>
-      <ol id="timeline" role="list"></ol>
     </main>
-    <footer><span id="total"></span><button id="back">回到顶部 ↑</button></footer>
+    <footer><span id="mobile-total"></span><button id="back">回到顶部 ↑</button></footer>
     <div id="notice" role="status"></div>
     <script src="./assets/vendor/marked.min.js"></script>
-    <script src="./app.js?v=2"></script>
+    <script src="./app.js?v=6"></script>
   </body>
 </html>

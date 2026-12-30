@@ -23,11 +23,10 @@ const legacySiteOrigin = "https://crazy.smallyu.net";
 let markdownConfigured = false;
 
 
-function formatDate(value) {
-  const parts = Object.fromEntries(
+function dateParts(value) {
+  return Object.fromEntries(
     chineseDateFormatter.formatToParts(new Date(value)).map(part => [part.type, part.value]),
   );
-  return `${parts.year}年${parts.month}月${parts.day}日　${parts.hour}:${parts.minute}`;
 }
 
 function renderMarkdown(markdown) {
@@ -80,13 +79,43 @@ function loadYear(year) {
   return cache.get(year);
 }
 
-function entry(item) {
+// Group the visible posts so a month jump always lands on a matching entry.
+function showMonths(nav, entries) {
+  nav.querySelector('.months')?.remove();
+  const selected = nav.querySelector('a[aria-current]');
+  if (!selected || !entries.length) return;
+  const months = new Map();
+  for (const entry of entries) {
+    const month = entry.dataset.month;
+    if (!months.has(month)) months.set(month, { first: entry, count: 0 });
+    months.get(month).count++;
+  }
+  const group = document.createElement('div');
+  group.className = 'months';
+  for (const [month, { first, count }] of months) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = Number(month) + ' 月';
+    const badge = document.createElement('small');
+    badge.textContent = count;
+    button.append(badge);
+    button.setAttribute('aria-label', Number(month) + ' 月，' + count + ' 条');
+    button.onclick = () => first.scrollIntoView({ block: 'start' });
+    group.append(button);
+  }
+  selected.after(group);
+}
+
+function entry(item, searching) {
+  const parts = dateParts(item.created_at);
+  const yearLabel = searching ? parts.year + "年" : `<span class="date-year">${parts.year}年</span>`;
   const li = document.createElement("li");
   li.className = "entry";
   li.id = item.anchor;
+  li.dataset.month = parts.month;
   li.innerHTML = `
     <a class="permalink" href="#${item.anchor}" title="复制这条微博的链接">
-      <time datetime="${item.created_at}">${formatDate(item.created_at)}</time>
+      <time datetime="${item.created_at}"><span>${yearLabel}${parts.month}月${parts.day}日　${parts.hour}:${parts.minute}</span></time>
       <span>#${item.anchor.split("-")[1]}</span>
     </a>
     <div class="content">${renderMarkdown(item.body)}</div>`;
@@ -99,6 +128,7 @@ async function render() {
   const match = location.hash.match(/^#(20\d{2})(?:-(\d+))?$/);
   const year = years.includes(Number(match?.[1])) ? Number(match[1]) : years[0];
   const term = query.value.trim().toLowerCase();
+  byId("years").querySelector(".months")?.remove();
   for (const link of byId("years").children) {
     if (!term && link.hash === `#${year}`) {
       link.setAttribute("aria-current", "page");
@@ -120,7 +150,8 @@ async function render() {
   statusText.textContent = missing.length
     ? `${missing.join("、")} 年加载失败，请刷新重试。${items.length ? summary : ""}`
     : summary || (items.length ? "" : "这一年还没有微博。");
-  timeline.replaceChildren(...items.map(entry));
+  timeline.replaceChildren(...items.map(item => entry(item, Boolean(term))));
+  showMonths(byId("years"), timeline.children);
   if (!term && match?.[2]) byId(match[0].slice(1))?.scrollIntoView();
 }
 
@@ -175,12 +206,17 @@ async function init() {
     years = sources.sources.map(item => item.year).sort((a, b) => b - a);
     const total = manifest.years.reduce((sum, item) => sum + item.count, 0);
     byId("total").textContent = `共 ${total} 条微博`;
+    byId("mobile-total").textContent = byId("total").textContent;
     for (const year of years) {
       const link = document.createElement("a");
       link.href = `#${year}`;
       link.textContent = year;
+      const count = document.createElement("small");
+      count.textContent = manifest.years.find(item => item.year === year)?.count ?? "";
+      link.append(count);
       link.onclick = () => {
         if (location.hash === link.hash) navigate();
+        if (matchMedia("(min-width: 960px)").matches) window.scrollTo(0, 0);
       };
       byId("years").append(link);
     }

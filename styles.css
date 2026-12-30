@@ -108,3 +108,76 @@ footer { padding-top: 24px }
   .entry:first-child { padding-top: 14px }
   .content { font-size: 16px }
 }
+
+/* Keep the compact horizontal navigation on narrow screens. */
+#years small, .months, #total { display: none }
+@media (min-width: 960px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 40px;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+    padding-top: 24px;
+  }
+  .rail {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-right: 30px;
+    border-right: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  .rail #years {
+    display: block;
+    margin: 0;
+    border: none;
+    overflow: visible;
+    font-size: 15px;
+  }
+  .rail #years > a, .rail .months button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    line-height: 38px;
+    padding: 0 10px 0 16px;
+    color: var(--muted);
+    text-decoration: none;
+    outline-offset: -2px;
+  }
+  .rail #years small {
+    display: inline;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .rail #years a[aria-current] {
+    box-shadow: inset 2px 0 var(--accent);
+    color: var(--accent);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .rail nav a:hover, .rail .months button:hover { color: var(--accent) }
+  .date-year { display: none }
+  .feed { min-width: 0 }
+  .months { display: block; margin: 3px 0 9px }
+  .rail .months button {
+    min-height: 0;
+    padding-left: 32px;
+    line-height: 30px;
+    font-size: 13px;
+  }
+  .rail .months button:hover { background: var(--wash) }
+  body { max-width: 1040px; padding-top: 36px }
+  .content { font-size: 16px; line-height: 1.75 }
+  .content > * { margin-bottom: .75em }
+  .entry { padding: 20px 0 28px; scroll-margin-top: 20px }
+  .entry:first-child { padding-top: 0 }
+  #search { margin: 0 0 14px }
+  #mobile-total { display: none }
+  #total { display: block; margin: 16px 0 0 16px; font-size: 13px; color: var(--muted) }
+  footer { justify-content: flex-end }
+}
