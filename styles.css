@@ -1,6 +1,7 @@
 :root {
   --quiet: #70757b;
-  --separator: #e9ebed;
+  --page: #f6f7f9;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .04);
   color-scheme: light dark;
   --paper: #fff;
   --ink: #181818;
@@ -12,8 +13,9 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --quiet: #9ba1a9;
-    --separator: #30343a;
-    --paper: #171819;
+    --page: #111315;
+    --shadow: 0 2px 8px rgba(0, 0, 0, .16);
+    --paper: #1d1e20;
     --ink: #e6e6e6;
     --muted: #a0a7af;
     --line: #323539;
@@ -28,7 +30,7 @@ body {
   padding: 56px 0 40px;
   width: calc(100% - 40px);
   color: var(--ink);
-  background: var(--paper);
+  background: var(--page);
   font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 a, button { color: inherit; text-decoration: none }
@@ -57,14 +59,23 @@ header nav a, button, #years a { line-height: 44px }
 #years::-webkit-scrollbar { display: none }
 #years a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px var(--accent) }
 #search { gap: 16px; margin-top: 20px; font-size: 15px }
-#query { min-width: 0; flex: 1; background: var(--wash); padding: 9px 12px; border-radius: 6px }
+#query { min-width: 0; flex: 1; background: var(--paper); padding: 9px 12px; border-radius: 6px }
 #close, #toggle[aria-expanded=true], a:hover, button:hover { color: var(--accent) }
 #status, footer, .permalink { font-size: 13px; color: var(--muted) }
-#status { margin: 20px 0 0 }
+#status { margin: 16px 0 }
 #status:empty, #notice:empty { display: none }
 #timeline { margin: 0; padding: 0; list-style: none }
-.entry { padding: 28px 0 40px; border-bottom: 1px solid var(--separator) }
-.entry:first-child { padding-top: 20px }
+.entry {
+  padding: 28px 32px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  border-radius: 10px;
+  scroll-margin-top: 20px;
+}
+.entry + .entry { margin-top: 20px }
+@media (max-width: 959px) {
+  #timeline { margin-top: 16px }
+}
 .permalink {
   justify-content: flex-start;
   gap: 6px;
@@ -103,12 +114,13 @@ footer { padding-top: 24px }
   font-size: 14px;
 }
 @media (max-width: 600px) {
+  #timeline { margin-inline: -6px }
+  .entry { padding: 18px 16px; scroll-margin-top: 12px }
+  .entry + .entry { margin-top: 14px }
   body { padding-top: 20px }
   h1 { font-size: 19px }
   header nav { gap: 16px; font-size: 14px }
   #years { margin-top: 12px; gap: 20px }
-  .entry { padding: 22px 0 32px }
-  .entry:first-child { padding-top: 14px }
   .content { font-size: 16px }
 }
 
@@ -118,7 +130,7 @@ footer { padding-top: 24px }
   .layout {
     display: grid;
     /* Keep the feed centered and borrow space from the left margin. */
-    --gutter: clamp(140px, 50vw - 390px, 200px);
+    --gutter: clamp(140px, 50vw - 422px, 200px);
     margin-inline-start: calc(-1 * var(--gutter));
     grid-template-columns: calc(var(--gutter) - 32px) minmax(0, 1fr);
     column-gap: 32px;
@@ -176,11 +188,9 @@ footer { padding-top: 24px }
     font-size: 13px;
   }
   .rail .months button:hover { background: var(--wash) }
-  body { width: min(740px, 100% - 320px); max-width: none; padding-top: 36px }
+  body { width: min(804px, 100% - 320px); max-width: none; padding-top: 36px }
   .content { font-size: 18px; line-height: 1.85 }
   .content > * { margin-bottom: .75em }
-  .entry { padding: 30px 0 22px; scroll-margin-top: 20px }
-  .entry:first-child { padding-top: 0 }
   #search { margin: 0 0 14px }
   #mobile-total { display: none }
   #total { display: block; margin: 16px 0 0 8px; font-size: 12px; color: var(--quiet) }
